@@ -5,7 +5,12 @@ const { randomInt } = require("crypto");
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+const io = new Server(server, {
+  cors: {
+    origin: "https://davidquesovalverde-droid.github.io",
+    methods: ["GET", "POST"]
+  }
+});
 app.use(express.static("public"));
 const rooms = new Map();
 
