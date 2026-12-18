@@ -1,4 +1,4 @@
-const socket=io();const $=id=>document.getElementById(id);let room="",myId="",role="";const params=new URLSearchParams(location.search);const tvCode=params.get("tv");if(tvCode){$("lobby").hidden=true;socket.emit("watch",{code:tvCode.toUpperCase()});document.body.classList.add("tv")}
+const socket=io("https://argamonopoly.onrender.com");const $=id=>document.getElementById(id);let room="",myId="",role="";const params=new URLSearchParams(location.search);const tvCode=params.get("tv");if(tvCode){$("lobby").hidden=true;socket.emit("watch",{code:tvCode.toUpperCase()});document.body.classList.add("tv")}
 function msg(t){$("msg").textContent=t}function joinResult(data){room=data.code;myId=data.id;role=data.role;$("lobby").hidden=true;$("game").hidden=false;$("gamecode").textContent=room;if(role==="tv")document.body.classList.add("tv")}
 socket.on("joined",joinResult);socket.on("errorMsg",msg);socket.on("state",render);
 $("create").onclick=()=>socket.emit("create",{name:$("name").value||"Jugador 1",robots:$("robots").checked});
