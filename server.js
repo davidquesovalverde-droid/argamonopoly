@@ -11,7 +11,7 @@ const io = new Server(server, {
     methods: ["GET", "POST"]
   }
 });
-app.use(express.static("public"));
+app.use(express.static("."));
 const rooms = new Map();
 
 const spaces = [
